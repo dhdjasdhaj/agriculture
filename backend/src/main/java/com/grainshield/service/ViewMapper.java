@@ -51,7 +51,9 @@ public class ViewMapper {
                 a.getRule() == null ? null : a.getRule().getName(), a.getNode() == null ? null : a.getNode().getId(),
                 a.getNode() == null ? null : a.getNode().getName(), a.getRoute() == null ? null : a.getRoute().getId(),
                 a.getRoute() == null ? null : a.getRoute().getName(), a.getRiskType(), a.getLevel(), a.getDetail(),
-                a.getSuggestion(), a.getStatus(), a.getHandledBy(), a.getHandledAt(), a.getAlarmTime());
+                a.getSuggestion(), a.getStatus(), a.getHandledBy(), a.getHandledAt(), a.getAlarmTime(),
+                a.getRoom() == null ? null : a.getRoom().getId(), a.getRoom() == null ? null : a.getRoom().getName(),
+                a.getGrain() == null ? null : a.getGrain().getId(), a.getGrain() == null ? null : a.getGrain().getName());
     }
 
     public PlanView plan(DispatchPlan p) {

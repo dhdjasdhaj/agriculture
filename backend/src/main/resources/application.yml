@@ -30,3 +30,9 @@ app:
   scan:
     scheduled: false
     cron: "0 */10 * * * *"
+  warehouse:
+    stock-alert:
+      enabled: true
+      # 每 2 分钟对账一次；业务变动（入库/审批/调拨/阈值）时另有即时判定
+      interval: 120000
+      initial-delay: 30000

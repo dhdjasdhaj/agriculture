@@ -61,7 +61,8 @@ public final class BusinessDtos {
     public record AlertView(Long id, String code, Long ruleId, String ruleName, Long nodeId, String nodeName,
                             Long routeId, String routeName, RiskType riskType, AlarmLevel level,
                             String detail, String suggestion, AlertStatus status,
-                            String handledBy, LocalDateTime handledAt, LocalDateTime alarmTime) {}
+                            String handledBy, LocalDateTime handledAt, LocalDateTime alarmTime,
+                            Long roomId, String roomName, Long grainId, String grainName) {}
     public record AlertHandleRequest(@NotNull AlertStatus status) {}
     public record ScanResult(int scannedRules, int generatedAlerts, List<AlertView> alerts) {}
 

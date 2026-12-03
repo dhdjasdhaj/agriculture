@@ -103,7 +103,7 @@ watch([status,level,grain],()=>{selectedId.value=null;focusId.value=null})
 let timer,clockTimer,disposed=false
 onMounted(async()=>{
  load()
- timer=setInterval(()=>{if(!document.hidden)load()},30000)
+ timer=setInterval(()=>{if(!document.hidden)load()},10000)
  clockTimer=setInterval(()=>clock.value=new Date(),1000)
  try{const r=await fetch('/maps/road-cache.geojson');if(!r.ok)throw Error();const body=await r.json();if(!disposed)cached.value=body}catch{if(!disposed)error.value='道路缓存暂不可用，业务记录仍可查看'}
 })

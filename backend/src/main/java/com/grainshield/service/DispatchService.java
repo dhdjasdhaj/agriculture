@@ -34,7 +34,13 @@ public class DispatchService {
         SupplyNode target=alert.getNode()!=null?alert.getNode():(alert.getRoute()!=null?alert.getRoute().getEndNode():null);
         if(target==null)throw new IllegalArgumentException("该告警未关联目标节点，无法生成调度建议");
         List<Inventory> targetInventories=inventoryRepository.findByNodeId(target.getId());
-        String grain=(req.grainType()==null||req.grainType().isBlank())?(targetInventories.isEmpty()?"稻谷":targetInventories.getFirst().getGrainType()):req.grainType();
+        String grain=req.grainType();
+        if(grain==null||grain.isBlank()){
+            // 仓储库存告警自带品种，优先采用，避免默认取到该节点的第一个品种
+            String alerted=alert.getGrain()==null?null:alert.getGrain().getName();
+            boolean matched=alerted!=null&&targetInventories.stream().anyMatch(i->i.getGrainType().equalsIgnoreCase(alerted));
+            grain=matched?alerted:(targetInventories.isEmpty()?"稻谷":targetInventories.getFirst().getGrainType());
+        }
         Inventory targetInventory=inventoryRepository.findByNodeIdAndGrainTypeIgnoreCase(target.getId(),grain).orElse(null);
         BigDecimal shortage=req.demand();
         if(shortage==null||shortage.compareTo(BigDecimal.ZERO)<=0){

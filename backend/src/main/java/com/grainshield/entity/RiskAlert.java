@@ -29,6 +29,16 @@ public class RiskAlert extends BaseEntity {
     @JoinColumn(name = "route_id")
     private LogisticsRoute route;
 
+    /** 仓储库存告警关联的仓房；其他类型告警为空。 */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "room_id")
+    private com.grainshield.warehouse.Room room;
+
+    /** 仓储库存告警关联的粮食品种；其他类型告警为空。 */
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "grain_id")
+    private com.grainshield.warehouse.Grain grain;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private RiskType riskType;

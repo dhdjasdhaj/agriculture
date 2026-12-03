@@ -15,12 +15,13 @@
  </el-menu></el-scrollbar>
  <button class="collapse-btn" :aria-label="collapsed?'展开导航':'收起导航'" @click="collapsed=!collapsed"><el-icon><Expand v-if="collapsed"/><Fold v-else/></el-icon></button>
 </aside>
-<section class="main-area"><header class="topbar"><div class="crumb">仓储 ERP <span>/</span><strong>{{$route.meta.title}}</strong></div><div class="top-actions"><RouterLink class="back-screen" to="/screen/overview"><el-icon><Monitor/></el-icon>监测大屏</RouterLink><el-dropdown @command="logout"><button class="user-chip"><span class="avatar">{{auth.user?.realName?.slice(0,1)||'用'}}</span><span>{{auth.user?.realName||'用户'}}</span><el-icon><ArrowDown/></el-icon></button><template #dropdown><el-dropdown-menu><el-dropdown-item disabled>{{roleLabel}}</el-dropdown-item><el-dropdown-item command="logout">退出登录</el-dropdown-item></el-dropdown-menu></template></el-dropdown></div></header><main class="content"><router-view/></main></section>
+<section class="main-area"><header class="topbar"><div class="crumb">仓储 ERP <span>/</span><strong>{{$route.meta.title}}</strong></div><div class="top-actions"><RouterLink class="back-screen" to="/screen/overview"><el-icon><Monitor/></el-icon>监测大屏</RouterLink><el-dropdown @command="logout"><button class="user-chip"><span class="avatar">{{auth.user?.realName?.slice(0,1)||'用'}}</span><span>{{auth.user?.realName||'用户'}}</span><el-icon><ArrowDown/></el-icon></button><template #dropdown><el-dropdown-menu><el-dropdown-item disabled>{{roleLabel}}</el-dropdown-item><el-dropdown-item command="logout">退出登录</el-dropdown-item></el-dropdown-menu></template></el-dropdown></div></header><main class="content"><router-view/></main></section><StockAlertWatcher/>
 </div></template>
 <script setup>
 import {computed,ref} from 'vue'
 import {useRouter,useRoute} from 'vue-router'
 import {useAuthStore} from '../stores/auth'
+import StockAlertWatcher from '../components/StockAlertWatcher.vue'
 const auth=useAuthStore(),router=useRouter(),route=useRoute(),collapsed=ref(false)
 const systemOpen=computed(()=>['/users','/configs','/logs'].includes(route.path)?['system']:[])
 const roleLabel=computed(()=>({ADMIN:'系统管理员',DISPATCHER:'市级调度指挥员',NODE_MANAGER:'仓管员'})[auth.user?.role]||'用户')

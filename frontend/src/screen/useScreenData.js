@@ -34,7 +34,7 @@ export async function loadScreenData(force=false){
 export function useScreenData(){return S}
 export const LABEL={
  nodeType:{WAREHOUSE:'粮库',PROCESSING:'加工企业',DISTRIBUTION:'配送点',LOGISTICS:'物流中心'},
- riskType:{INVENTORY:'库存不足',TEMPERATURE:'温度异常',HUMIDITY:'湿度异常',TRAFFIC:'道路阻断',WEATHER:'气象灾害',REGIONAL_SUPPLY:'区域供应'},
+ riskType:{INVENTORY:'库存不足',TEMPERATURE:'温度异常',HUMIDITY:'湿度异常',TRAFFIC:'道路阻断',WEATHER:'气象灾害',REGIONAL_SUPPLY:'区域供应',WAREHOUSE_STOCK:'仓储库存不足'},
  level:{CRITICAL:'Ⅰ级',HIGH:'Ⅱ级',MEDIUM:'Ⅲ级',LOW:'Ⅳ级'},levelFull:{CRITICAL:'Ⅰ级 · 重大',HIGH:'Ⅱ级 · 较大',MEDIUM:'Ⅲ级 · 一般',LOW:'Ⅳ级 · 低'},
  alertStatus:{NEW:'待处理',CONFIRMED:'已确认',ANALYZING:'分析中',CLOSED:'已关闭',IGNORED:'已忽略'},
  routeStatus:{NORMAL:'正常',CONGESTED:'拥堵',CLOSED:'封闭'},

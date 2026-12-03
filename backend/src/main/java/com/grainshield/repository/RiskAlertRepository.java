@@ -26,4 +26,12 @@ public interface RiskAlertRepository extends JpaRepository<RiskAlert, Long> {
                          @Param("nodeId") Long nodeId,
                          @Param("routeId") Long routeId,
                          @Param("statuses") List<AlertStatus> statuses);
+
+    /** 同一仓房与品种未关闭的库存告警；用于去重与解除。 */
+    @Query("select a from RiskAlert a where a.room.id = :roomId and a.grain.id = :grainId " +
+            "and a.riskType = :riskType and a.status in :statuses order by a.id desc")
+    List<RiskAlert> findOpenByRoomAndGrain(@Param("roomId") Long roomId,
+                                           @Param("grainId") Long grainId,
+                                           @Param("riskType") RiskType riskType,
+                                           @Param("statuses") List<AlertStatus> statuses);
 }
